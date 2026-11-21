@@ -128,6 +128,8 @@ brew \
             wget \
             xz \
             quicktype \
+            thefuck \
+            
 
 #        mingw-w64 \
 #        mingw-zlib \
