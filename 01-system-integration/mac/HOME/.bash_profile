@@ -35,9 +35,9 @@ plugins=\
 #autoload -U +X compinit && compinit
 #autoload -U +X bashcompinit && bashcompinit
 
-function run() 
-{ 
-  echo "▶ $*"; "$@"; 
+function run()
+{
+  echo "▶ $*"; "$@";
 }
 
 function echo_line_dotted()
@@ -85,6 +85,7 @@ export JAVA_HOME_OPENJDK_8=/Library/Java/JavaVirtualMachines/openjdk-8.jdk/Conte
 export JAVA_HOME_TEMURIN_8=/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home
 export JAVA_HOME_TEMURIN_11=/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home
 export JAVA_HOME_TEMURIN_17=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+export JAVA_HOME_TEMURIN_21=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 export JAVA_HOME_TEMURIN_23=/Library/Java/JavaVirtualMachines/temurin-23.jdk/Contents/Home
 export JAVA_HOME_ZULU_8=/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home
 export JAVA_HOME_ZULU_11=/Library/Java/JavaVirtualMachines/zulu-11.jdk/Contents/Home
@@ -95,7 +96,7 @@ export JAVA_HOME_MICROSOFT_21=/Library/Java/JavaVirtualMachines/microsoft-21.jdk
 export JAVA_HOME_8=$JAVA_HOME_AMAZON_CORRETO_8
 export JAVA_HOME_11=$JAVA_HOME_MICROSOFT_11
 export JAVA_HOME_17=$JAVA_HOME_MICROSOFT_17
-export JAVA_HOME_21=$JAVA_HOME_MICROSOFT_21
+export JAVA_HOME_21=$JAVA_HOME_TEMURIN_21
 export JAVA_HOME_23=$JAVA_HOME_TEMURIN_23
 
 export JAVA_HOME_ANDROID_STUDIO=/Applications/Android\ Studio.app/Contents/jre/jdk/Contents/Home
@@ -142,7 +143,7 @@ export HOMEBREW_EDITOR="/opt/homebrew/bin/code"
 export PATH="$PATH:/usr/local/bin:/usr/local/sbin"
 export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
 export PATH="$PATH:/usr/bin:/bin:/usr/sbin:/sbin"
-export PATH="$PATH:/usr/local/share/dotnet:$HOME/.dotnet/tools"
+export PATH="$PATH:/usr/local/share/dotnet"
 export PATH="$PATH:/usr/local/bin/pwsh"
 # https://www.mono-project.com/docs/about-mono/supported-platforms/macos/
 export PATH="$PATH:/Library/Frameworks/Mono.framework/Versions/Current/bin"
@@ -163,14 +164,6 @@ export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/b
 
 # GNU
 export PATH="$PATH:/opt/homebrew/opt/gnu-sed/libexec/gnubin"
-
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:$HOME/.lmstudio/bin"
-# End of LM Studio CLI section
-
-# Added by Windsurf
-export PATH="$PATH:$HOME/.codeium/windsurf/bin"
 
 # Added by get-aspire-cli.sh
 export PATH="$PATH:$HOME/.aspire/bin"
@@ -1132,7 +1125,7 @@ function sys_network_port_in_use()
   sudo lsof -nP -i4TCP:$PORT | grep LISTEN
   sudo lsof -nP -iTCP:$PORT | grep LISTEN
   sudo lsof -nP -i:$PORT | grep LISTEN
-  sudo lsof -iTCP -sTCP:LISTEN -n -P 
+  sudo lsof -iTCP -sTCP:LISTEN -n -P
   sudo lsof -i -n -P | grep TCP
 
 }
@@ -1230,7 +1223,7 @@ function dev_ai_provider_host_backend_llama_cpp_launch()
     tell app "Terminal"
       do script "source $HOME/bat/03-productivity/mac/topics/ai/hosts-providers-backends/llama.cpp/serve.sh"
     end tell
-  '  
+  '
 }
 
 function dev_ai_provider_host_backend_lms_lm_studio_launch()
@@ -1240,7 +1233,7 @@ function dev_ai_provider_host_backend_lms_lm_studio_launch()
     tell app "Terminal"
       do script "source $HOME/bat/03-productivity/mac/topics/ai/hosts-providers-backends/lms-lm-studio/serve.sh"
     end tell
-  '  
+  '
 }
 
 
@@ -1274,7 +1267,7 @@ function dev_ai_build_llama_cpp()
   source $HOME/bat/01-system-integration/mac/02-install/build-from-source/ai/backends--providers--runtimes/ik_llama.cpp/macosx/build.sh
 }
 
-function dev_ai_harnesses_ai_coding_assistants_update_upgrade() 
+function dev_ai_harnesses_ai_coding_assistants_update_upgrade()
 {
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
@@ -1283,7 +1276,7 @@ function dev_ai_harnesses_ai_coding_assistants_update_upgrade()
   "
   source $HOME/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/update-upgrade.sh
   pi update --extensions
-  
+
 }
 
 
@@ -1425,7 +1418,7 @@ function dev_ai_local_models_list()
   dev_ai_ollama_list | grep tools | sort -k 3 -r -n
   dev_ai_ollama_list | grep tools,thinking | sort -k 3 -r -n
   foundry model list
-  lms ls --detailed 
+  lms ls --detailed
   lms ls --json
   "
   echo "..........................................................................................."
@@ -1439,7 +1432,7 @@ function dev_ai_local_models_list()
   echo "=============================================================================================================="
   foundry model list
   echo "=============================================================================================================="
-  lms ls --detailed 
+  lms ls --detailed
   echo "..........................................................................................."
   lms ls --json
   echo \
@@ -1449,7 +1442,7 @@ function dev_ai_local_models_list()
   dev_ai_ollama_list | grep tools | sort -k 3 -r -n
   dev_ai_ollama_list | grep tools,thinking | sort -k 3 -r -n
   foundry model list
-  lms ls --detailed 
+  lms ls --detailed
   lms ls --json
   ======================================================================================================================
   "
@@ -1775,25 +1768,33 @@ function dev_android_apk_analysis()
 
 function dev_android_emulator_reboot()
 {
-  echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
+  ----------------------------------------------------------------------------------------------------------------------
   adb -e reboot
   "
   adb -e reboot
   # ????
   # adb reboot
   # ????
+  "
+  adb -e reboot
+  ----------------------------------------------------------------------------------------------------------------------
+  "
 }
 
 function dev_android_emulator_launch()
 {
-  echo "--------------------------------------------------------------------------------------------------------------"
-  echo "First argument: $1"
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    First argument: $1
+    Usage:
+    dev_android_emulator_launch <emulator_name>
+    "
 
   if [ $# -lt 1 ]
   then
-    echo "Usage: dev_android_emulator_launch <emulator_name>"
 
     dev_android_emulator_list
 
@@ -1819,12 +1820,19 @@ function dev_android_emulator_launch_default()
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
+  export PWD=$(PWD)
+  ttab -w -d $PWD
   dev_android_emulator_launch \
       $(avdmanager list avd --compact 2>&1 | head -n 1)
   "
-
-  dev_android_emulator_launch \
-      $(avdmanager list avd --compact 2>&1 | head -n 1)
+  export PWD=$(PWD)
+  ttab \
+    -w \
+    -d $PWD \
+    "\
+    dev_android_emulator_launch \
+        $(avdmanager list avd --compact 2>&1 | head -n 1) \
+    "
 
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
@@ -1847,6 +1855,41 @@ function dev_android_emulator_reset()
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel.avd/*.img)
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel_c.avd/*.img)
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel_xl.avd/*.img)
+}
+
+function dev_android_emulator_avds_list_avds()
+{
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    echo \
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    ----------------------------------------------------------------------------------------------------------------------
+    "
+}
+
+function dev_android_emulator_avds_avds_reset()
+{
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    "
+
+    for f in $($HOME/Library/Android/sdk/emulator/emulator -list-avds) ;
+    do
+        echo $f
+        $HOME/Library/Android/sdk/emulator/emulator -avd $f -wipe-data
+    done
+    echo \
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    ----------------------------------------------------------------------------------------------------------------------
+    "
 }
 
 function dev_android_emulator_avds_all_rm_img_data()
@@ -2153,13 +2196,13 @@ function dev_android_decompile_jar_luyten()
     echo "Luyten has no commandline support [yet]"
     echo \
     "
-    export JAVA_HOME=$JAVA_HOME_MICROSOFT_17 
+    export JAVA_HOME=$JAVA_HOME_MICROSOFT_17
     java -jar $HOME/bin/Luyten/luyten.jar $1
-    export JAVA_HOME=$JAVA_HOME_MICROSOFT_21 
+    export JAVA_HOME=$JAVA_HOME_MICROSOFT_21
     "
-    export JAVA_HOME=$JAVA_HOME_MICROSOFT_17 
+    export JAVA_HOME=$JAVA_HOME_MICROSOFT_17
     java -jar $HOME/bin/Luyten/luyten.jar $1
-    export JAVA_HOME=$JAVA_HOME_MICROSOFT_21 
+    export JAVA_HOME=$JAVA_HOME_MICROSOFT_21
 }
 
 # stop
@@ -2237,42 +2280,9 @@ function dev_dotnet_installation_nuke()
 
 function dev_dotnet_installation_reinstall_full()
 {
-  source $HOME/bat/01-system-integration/mac/dotnet/nuke.sh
 
-  dev_dotnet_installation_download_install_stable
+  source $HOME/bat/01-system-integration/mac/02-install/development/dotnet/dev_dotnet_installation_reinstall_full.sh
 
-  softwareupdate --all --install --force
-  xcodebuild -license accept
-  xcodebuild -runFirstLaunch
-  xcodebuild -runFirstLaunch -checkForNewerComponents
-  xcodebuild -downloadPlatform iOS
-
-  dev_dotnet_workload_reinstall
-  dev_dotnet_tools_reinstall
-  dev_dotnet_new_templates_reinstall
-
-  source $HOME/bat/01-system-integration/mac/dotnet/workload/install-minimal.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/tool/install-minimal.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install-maui.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install-holisticware.sh
-
-  source $HOME/bat/01-system-integration/mac/dotnet/download-preview.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/install-preview.sh
-
-  source $HOME/bat/01-system-integration/mac/dotnet/workload/install-minimal.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/tool/install-minimal.sh
-
-  dev_dotnet_workload_reinstall
-  dev_dotnet_tools_reinstall
-  dev_dotnet_new_templates_reinstall
-
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install-maui.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/new-templates/install-holisticware.sh
-
-  dev_dotnet_installation_test_standard
-  dev_dotnet_installation_test_extras
 }
 
 function dev_dotnet_installation_download_install_prepare()
@@ -2285,25 +2295,67 @@ function dev_dotnet_installation_download_install_prepare()
 
 }
 
-function dev_dotnet_installation_download_install_stable()
+function dev_dotnet_installation_download_install_daily()
 {
   echo \
   "
   ======================================================================================================================
   source $HOME/bat/01-system-integration/mac/dotnet/download-stable.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/install-stable.sh
+  source $HOME/bat/01-system-integration/mac/dotnet/install-daily.sh
   ======================================================================================================================
   "
   source $HOME/bat/01-system-integration/mac/dotnet/download-stable.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/install-stable.sh
+  source $HOME/bat/01-system-integration/mac/dotnet/install-daily.sh
 
   echo \
   "
   ======================================================================================================================
   source $HOME/bat/01-system-integration/mac/dotnet/download-stable.sh
-  source $HOME/bat/01-system-integration/mac/dotnet/install-stable.sh
+  source $HOME/bat/01-system-integration/mac/dotnet/install-daily.sh
   ======================================================================================================================
   "
+}
+
+function dev_dotnet_installation_download_all()
+{
+  export PWD=$(pwd)
+
+  ttab \
+    -w \
+    -d $PWD
+
+  ttab \
+    -d $PWD \
+      dev_dotnet_installation_download_stable
+
+  ttab \
+    -d $PWD \
+      dev_dotnet_installation_download_preview
+
+  ttab \
+    -d $PWD \
+      dev_dotnet_installation_download_daily
+}
+
+function dev_dotnet_installation_download_stable()
+{
+  source $HOME/bat/01-system-integration/mac/dotnet/download-stable.sh
+}
+
+function dev_dotnet_installation_download_preview()
+{
+  source $HOME/bat/01-system-integration/mac/dotnet/download-preview.sh
+}
+
+function dev_dotnet_installation_download_daily()
+{
+  source $HOME/bat/01-system-integration/mac/dotnet/download-daily.sh
+}
+
+function dev_dotnet_installation_install_stable()
+{
+
+  source $HOME/bat/01-system-integration/mac/dotnet/install-stable.sh
 }
 
 function dev_dotnet_installation_test_standard()
@@ -2359,7 +2411,7 @@ function dev_dotnet_installation_test_extras()
   "
 }
 
-function dev_dotnet_installation_nuke_previews()
+function c()
 {
   echo "=============================================================================================================="
   echo \
@@ -4011,7 +4063,7 @@ function dev_dotnet_maui_repo_build_ui_tests ()
 {
   export PROJECTS=\
 "
-/src/TestUtils/src/UITest.Core/UITest.Core.csproj
+./src/TestUtils/src/UITest.Core/UITest.Core.csproj
 ./src/TestUtils/src/UITest.Appium/UITest.Appium.csproj
 ./src/TestUtils/src/UITest.NUnit/UITest.NUnit.csproj
 ./src/Compatibility/ControlGallery/test/iOS.UITests/Compatibility.ControlGallery.iOS.UITests.csproj
@@ -4033,6 +4085,7 @@ function dev_dotnet_maui_repo_build_ui_tests ()
 
 function dev_dotnet_maui_repo_setup_device_tests ()
 {
+  :
 }
 
 function dev_dotnet_maui_fix_installation ()
@@ -4047,14 +4100,13 @@ function dev_dotnet_maui_fix_installation ()
   rm -rf $HOME/.dotnet/
   sudo rm -rf /usr/local/share/dotnet/
 
-  open -na \"Google Chrome\" \
-      --args \
-      --new-window \
-          "https://dotnet.microsoft.com/download" \
-          "https://dotnet.microsoft.com/en-us/download/dotnet/8.0" \
+  open -na \"Google Chrome\" \\
+      --args \\
+      --new-window \\
+          "https://dotnet.microsoft.com/download" \\
+          "https://dotnet.microsoft.com/en-us/download/dotnet/8.0" \\
           "https://dotnet.microsoft.com/en-us/download/dotnet/7.0" \
-          "https://dotnet.microsoft.com/en-us/download/dotnet/6.0" \
-
+          "https://dotnet.microsoft.com/en-us/download/dotnet/6.0" \\
   "
 
   rm -rf $HOME/.dotnet/
@@ -4200,7 +4252,7 @@ function dev_tools_git_prune()
 #   macios
 # start
 
-function dev_macios_xcode_cli_tools ()
+function dev_macios_xcode_cli_tools_list ()
 {
   xcodebuild -version
   #On versions 10.9 and later (OS X Yosemite to macOS Monterey):
@@ -4274,9 +4326,7 @@ function dev_macios_xcode_commandline_tools_version()
   # on OS X 10.8 (Mountain Lion):
   pkgutil --pkg-info=com.apple.pkg.DeveloperToolsCLI
   "
-  #On versions 10.9 and later (OS X Yosemite to macOS Monterey):
   pkgutil --pkg-info=com.apple.pkg.CLTools_Executables
-  # on OS X 10.8 (Mountain Lion):
   pkgutil --pkg-info=com.apple.pkg.DeveloperToolsCLI
 }
 
@@ -4558,10 +4608,17 @@ function work_on_dev_ai_local_provider_llamacpp_11454_Qwen3.8-27B ()
 {
   source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_11454_Qwen3.8-27B.sh
 }
-
 function work_on_dev_ai_local_provider_llamacpp_11454_Qwen3.6-35B-A3B ()
 {
-  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_Qwen3.6-35B-A3B.sh 
+  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_Qwen3.6-35B-A3B.sh
+}
+function work_on_dev_ai_local_provider_llamacpp_11454_Qwen4-35B-A3B-UD-Q8_K_XL ()
+{
+  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_Qwen4-35B-A3B-UD-Q8_K_XL.sh
+}
+function work_on_dev_ai_local_provider_llamacpp_11454_Qwen4-35B-A3B-Q8_0 ()
+{
+  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_11454_Qwen4-35B-A3B-Q8_0.sh
 }
 
 
@@ -4904,12 +4961,12 @@ function work_on_moljac_holisticware_private_gitlab()
   source $HOME/bat.private/mac/mchwc/firefox-moljac-personal-gitlab-repos.sh
   source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-github-repos-active-working.sh
   source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos-ph4ct3x.sh
-  source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos.sh  
+  source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos.sh
   "
   source $HOME/bat.private/mac/mchwc/firefox-moljac-personal-gitlab-repos.sh
   source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-github-repos-active-working.sh
   source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos-ph4ct3x.sh
-  source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos.sh  
+  source $HOME/bat.private/mac/mchwc/firefox-moljac-projects-gitlab-repos.sh
 }
 
 function work_on_gitlab()
@@ -5038,15 +5095,15 @@ function work_on_moljac_learn_ai_create_prompt()
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
-  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh  
+  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh
   "
 
-  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh  
+  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh
 
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
-  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh  
+  source $HOME/bat/03-productivity/mac/topics/ai/prompt-create.sh
   "
 }
 
@@ -5295,10 +5352,12 @@ function dev_api_keys_set_ai ()
 
 function dev_api_keys_set_weather ()
 {
+  :
 }
 
 function dev_api_keys_clean ()
 {
+  :
 }
 
 function work_on_dev_api_keys ()
@@ -5437,8 +5496,8 @@ setopt complete_aliases
 # fi
 #######################################################################################################################
 
-# Homebrew’s shellenv output runs Apple path_helper with PATH_HELPER_ROOT=/opt/homebrew, which puts Homebrew’s prefix 
-# entries first (including /opt/homebrew/bin). Since this runs late in your startup, it overrides the earlier “append to 
+# Homebrew’s shellenv output runs Apple path_helper with PATH_HELPER_ROOT=/opt/homebrew, which puts Homebrew’s prefix
+# entries first (including /opt/homebrew/bin). Since this runs late in your startup, it overrides the earlier “append to
 # PATH” lines and keeps Homebrew at the front.
 
 # eval "$(/opt/homebrew/bin/brew shellenv)"

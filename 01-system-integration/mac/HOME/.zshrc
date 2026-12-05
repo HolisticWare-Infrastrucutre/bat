@@ -1768,25 +1768,33 @@ function dev_android_apk_analysis()
 
 function dev_android_emulator_reboot()
 {
-  echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
+  ----------------------------------------------------------------------------------------------------------------------
   adb -e reboot
   "
   adb -e reboot
   # ????
   # adb reboot
   # ????
+  "
+  adb -e reboot
+  ----------------------------------------------------------------------------------------------------------------------
+  "
 }
 
 function dev_android_emulator_launch()
 {
-  echo "--------------------------------------------------------------------------------------------------------------"
-  echo "First argument: $1"
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    First argument: $1
+    Usage:
+    dev_android_emulator_launch <emulator_name>
+    "
 
   if [ $# -lt 1 ]
   then
-    echo "Usage: dev_android_emulator_launch <emulator_name>"
 
     dev_android_emulator_list
 
@@ -1812,12 +1820,19 @@ function dev_android_emulator_launch_default()
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
   "
+  export PWD=$(PWD)
+  ttab -w -d $PWD
   dev_android_emulator_launch \
       $(avdmanager list avd --compact 2>&1 | head -n 1)
   "
-
-  dev_android_emulator_launch \
-      $(avdmanager list avd --compact 2>&1 | head -n 1)
+  export PWD=$(PWD)
+  ttab \
+    -w \
+    -d $PWD \
+    "\
+    dev_android_emulator_launch \
+        $(avdmanager list avd --compact 2>&1 | head -n 1) \
+    "
 
   echo "--------------------------------------------------------------------------------------------------------------"
   echo \
@@ -1840,6 +1855,41 @@ function dev_android_emulator_reset()
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel.avd/*.img)
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel_c.avd/*.img)
   sudo rm -fr $($HOME/.android/avd/emulator-android-34-google-apis-arm-v8a-pixel_xl.avd/*.img)
+}
+
+function dev_android_emulator_avds_list_avds()
+{
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    echo \
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    ----------------------------------------------------------------------------------------------------------------------
+    "
+}
+
+function dev_android_emulator_avds_avds_reset()
+{
+    echo \
+    "
+    ----------------------------------------------------------------------------------------------------------------------
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    "
+
+    for f in $($HOME/Library/Android/sdk/emulator/emulator -list-avds) ;
+    do
+        echo $f
+        $HOME/Library/Android/sdk/emulator/emulator -avd $f -wipe-data
+    done
+    echo \
+    "
+    $HOME/Library/Android/sdk/emulator/emulator -list-avds
+    ----------------------------------------------------------------------------------------------------------------------
+    "
 }
 
 function dev_android_emulator_avds_all_rm_img_data()
@@ -4013,7 +4063,7 @@ function dev_dotnet_maui_repo_build_ui_tests ()
 {
   export PROJECTS=\
 "
-/src/TestUtils/src/UITest.Core/UITest.Core.csproj
+./src/TestUtils/src/UITest.Core/UITest.Core.csproj
 ./src/TestUtils/src/UITest.Appium/UITest.Appium.csproj
 ./src/TestUtils/src/UITest.NUnit/UITest.NUnit.csproj
 ./src/Compatibility/ControlGallery/test/iOS.UITests/Compatibility.ControlGallery.iOS.UITests.csproj
@@ -4035,6 +4085,7 @@ function dev_dotnet_maui_repo_build_ui_tests ()
 
 function dev_dotnet_maui_repo_setup_device_tests ()
 {
+  :
 }
 
 function dev_dotnet_maui_fix_installation ()
@@ -4049,14 +4100,13 @@ function dev_dotnet_maui_fix_installation ()
   rm -rf $HOME/.dotnet/
   sudo rm -rf /usr/local/share/dotnet/
 
-  open -na \"Google Chrome\" \
-      --args \
-      --new-window \
-          "https://dotnet.microsoft.com/download" \
-          "https://dotnet.microsoft.com/en-us/download/dotnet/8.0" \
+  open -na \"Google Chrome\" \\
+      --args \\
+      --new-window \\
+          "https://dotnet.microsoft.com/download" \\
+          "https://dotnet.microsoft.com/en-us/download/dotnet/8.0" \\
           "https://dotnet.microsoft.com/en-us/download/dotnet/7.0" \
-          "https://dotnet.microsoft.com/en-us/download/dotnet/6.0" \
-
+          "https://dotnet.microsoft.com/en-us/download/dotnet/6.0" \\
   "
 
   rm -rf $HOME/.dotnet/
@@ -4558,10 +4608,17 @@ function work_on_dev_ai_local_provider_llamacpp_11454_Qwen3.8-27B ()
 {
   source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_11454_Qwen3.8-27B.sh
 }
-
 function work_on_dev_ai_local_provider_llamacpp_11454_Qwen3.6-35B-A3B ()
 {
   source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_Qwen3.6-35B-A3B.sh
+}
+function work_on_dev_ai_local_provider_llamacpp_11454_Qwen4-35B-A3B-UD-Q8_K_XL ()
+{
+  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_Qwen4-35B-A3B-UD-Q8_K_XL.sh
+}
+function work_on_dev_ai_local_provider_llamacpp_11454_Qwen4-35B-A3B-Q8_0 ()
+{
+  source ~/bat/03-productivity/mac/topics/ai/harnesses-ai-coding-assistants/develop_with_ai__local_provider_llamacpp_11454_Qwen4-35B-A3B-Q8_0.sh
 }
 
 
@@ -5295,10 +5352,12 @@ function dev_api_keys_set_ai ()
 
 function dev_api_keys_set_weather ()
 {
+  :
 }
 
 function dev_api_keys_clean ()
 {
+  :
 }
 
 function work_on_dev_api_keys ()
