@@ -1,23 +1,44 @@
 #!/bin/bash
 
-#export MODEL_NAME="Qwen3.6-35B-A3B"
-export MODEL_NAME="Qwen3.8-27B"
-
+export MODEL_NAME="Cloud Frontier Default"
 export DIR_CURRENT=$(pwd)
+export DIR_CURRENT=$(pwd)
+
 ttab \
     -w \
     -d $DIR_CURRENT \
-    claude
+    "\
+    figlet $MODEL_NAME; \
+    echo $DIR_CURRENT \
+    "
 
 ttab \
     -d $DIR_CURRENT \
-    copilot
+    "\
+    claude \
+    "
 
 ttab \
     -d $DIR_CURRENT \
-    codex
+    "\
+    copilot \
+    "
 
 ttab \
     -d $DIR_CURRENT \
-    qwen
-    
+    "\
+    codex \
+    "
+
+ttab \
+    -d $DIR_CURRENT \
+    "\
+    $HOME/bat.private/mac/development/api-keys/ai/google/gemini/set.sh ; \
+    gemini \
+    "
+
+ttab \
+    -d $DIR_CURRENT \
+    "\
+    qwen \
+    "
