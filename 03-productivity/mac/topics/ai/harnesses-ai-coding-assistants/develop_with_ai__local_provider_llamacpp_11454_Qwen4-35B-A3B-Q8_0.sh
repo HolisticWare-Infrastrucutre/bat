@@ -23,23 +23,40 @@ ttab \
 
 ttab \
     -d $DIR_CURRENT \
-    "export COPILOT_OFFLINE=true; export COPILOT_PROVIDER_API_KEY= ; export COPILOT_PROVIDER_BASE_URL=http://localhost:$PORT ; export COPILOT_MODEL=$MODEL_NAME; copilot"
+    "\
+    export COPILOT_OFFLINE=true; \
+    export COPILOT_PROVIDER_API_KEY= ; \
+    export COPILOT_PROVIDER_BASE_URL=http://localhost:$PORT ; \
+    export COPILOT_MODEL=$MODEL_NAME; copilot \
+    "
+
+# ttab \
+#     -d $DIR_CURRENT \
+#     "\
+#     export OPENAI_API_KEY='' ; \
+#     export ANTHROPIC_API_KEY=''; \
+#     opencode
+#     "
 
 ttab \
     -d $DIR_CURRENT \
-    opencode
+    "\
+    hermes;
+    "
 
 ttab \
     -d $DIR_CURRENT \
-    hermes
+    "\
+    echo harnesses to the right have no plan mode \
+    "
 
 ttab \
     -d $DIR_CURRENT \
-    "echo harnesses to the right have no plan mode"
-
-ttab \
-    -d $DIR_CURRENT \
-    pi
+    "\
+    export LLAMA_BASE_URL=http://127.0.0.1:$PORT ; \
+    export LLAMA_API_KEY=optional-secret ; \
+    pi \
+    "
 
 ttab \
     -d $DIR_CURRENT \
