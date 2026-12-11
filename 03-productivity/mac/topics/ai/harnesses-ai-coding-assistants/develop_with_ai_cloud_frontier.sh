@@ -27,6 +27,7 @@ ttab \
 ttab \
     -d $DIR_CURRENT \
     "\
+    dev_api_keys_set_ai ; \
     codex \
     "
 
